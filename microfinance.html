@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer ESR - Loan Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900">
+
+    <nav class="bg-blue-700 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Customer ESR System</h1>
+            <span class="text-sm">Financial Management Portal</span>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-lg font-semibold mb-4 border-b pb-2">නව පාරිභෝගික ලියාපදිංචිය</h2>
+                <form id="loanForm" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="නම" class="p-2 border rounded w-full" id="name" required>
+                        <input type="text" placeholder="NIC අංකය" class="p-2 border rounded w-full" id="nic" required>
+                    </div>
+                    <input type="text" placeholder="දුරකථන අංකය" class="p-2 border rounded w-full" id="phone">
+                    
+                    <div class="border-t pt-4">
+                        <h3 class="text-sm font-bold text-gray-600 mb-2">ණය විස්තර</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="number" placeholder="ණය මුදල (Rs)" class="p-2 border rounded w-full" id="amount" required>
+                            <input type="number" placeholder="වාර්ෂික පොලිය (%)" class="p-2 border rounded w-full" id="rate" required>
+                        </div>
+                        <input type="number" placeholder="කාලය (මාස)" class="p-2 border rounded w-full mt-4" id="months" required>
+                    </div>
+
+                    <button type="button" onclick="calculateLoan()" class="w-full bg-blue-600 text-white font-bold py-2 rounded hover:bg-blue-800 transition">
+                        වාරික ගණනය කරන්න
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-lg font-semibold mb-4 border-b pb-2">ණය සාරාංශය (Summary)</h2>
+                <div id="result" class="hidden space-y-4">
+                    <div class="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded text-center">
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">මුළු මුදල (පොලිය සමඟ)</p>
+                            <p class="text-xl font-bold text-blue-700" id="totalPayable">0.00</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">මාසික වාරිකය</p>
+                            <p class="text-xl font-bold text-green-600" id="monthlyEMI">0.00</p>
+                        </div>
+                    </div>
+                    
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="p-2 border">මාසය</th>
+                                <th class="p-2 border">වාරිකය (Rs)</th>
+                                <th class="p-2 border">තත්ත්වය</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTable">
+                            </tbody>
+                    </table>
+                </div>
+                <p id="placeholder" class="text-gray-400 text-center py-10 italic">දත්ත ඇතුළත් කර ගණනය කරන්න.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function calculateLoan() {
+            const P = parseFloat(document.getElementById('amount').value);
+            const r = parseFloat(document.getElementById('rate').value) / 100 / 12; // මාසික පොලිය
+            const n = parseInt(document.getElementById('months').value);
+
+            if (!P || !r || !n) {
+                alert("කරුණාකර සියලු විස්තර ඇතුළත් කරන්න.");
+                return;
+            }
+
+            // Flat Rate Logic (සරල පොලිය - මූල්‍ය ආයතන වල බහුලව භාවිත වේ)
+            const totalInterest = P * (parseFloat(document.getElementById('rate').value) / 100) * (n / 12);
+            const totalPayable = P + totalInterest;
+            const emi = totalPayable / n;
+
+            document.getElementById('totalPayable').innerText = "Rs. " + totalPayable.toLocaleString();
+            document.getElementById('monthlyEMI').innerText = "Rs. " + emi.toLocaleString();
+
+            const tableBody = document.getElementById('scheduleTable');
+            tableBody.innerHTML = '';
+
+            for (let i = 1; i <= n; i++) {
+                tableBody.innerHTML += `
+                    <tr>
+                        <td class="p-2 border">වාරිකය ${i}</td>
+                        <td class="p-2 border">${emi.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+                        <td class="p-2 border text-orange-500 font-bold">Pending</td>
+                    </tr>
+                `;
+            }
+
+            document.getElementById('result').classList.remove('hidden');
+            document.getElementById('placeholder').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

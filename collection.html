@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pos Mini - Loan Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900">
+
+    <nav class="bg-green-700 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Pos Mini IT Solutions - ණය එකතු කිරීම</h1>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6 max-w-2xl">
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+            <h2 class="text-lg font-semibold mb-4 border-b pb-2">පාරිභෝගිකයා සොයන්න</h2>
+            <div class="flex gap-4">
+                <input type="text" id="searchNic" placeholder="NIC අංකය ඇතුලත් කරන්න" class="p-2 border rounded w-full focus:outline-none focus:ring-2 focus:ring-green-500">
+                <button onclick="searchLoan()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-800 transition">සොයන්න</button>
+            </div>
+        </div>
+
+        <div id="loanDetailsCard" class="bg-white p-6 rounded-lg shadow-md hidden">
+            <h2 class="text-lg font-semibold mb-4 border-b pb-2 text-blue-700">ණය තොරතුරු</h2>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6 bg-gray-50 p-4 rounded">
+                <div>
+                    <p class="text-xs text-gray-500">පාරිභෝගික නම</p>
+                    <p class="font-bold" id="displayName">-</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">මාසික වාරිකය</p>
+                    <p class="font-bold text-green-600" id="displayEmi">-</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">මුළු ණය මුදල</p>
+                    <p class="font-bold" id="displayTotal">-</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">ගෙවීමට ඉතිරි මුදල (Balance)</p>
+                    <p class="font-bold text-red-600 text-xl" id="displayBalance">-</p>
+                </div>
+            </div>
+
+            <div class="border-t pt-4">
+                <h3 class="text-sm font-bold text-gray-600 mb-2">නව ගෙවීමක් ඇතුලත් කරන්න</h3>
+                <div class="flex gap-4">
+                    <input type="number" id="payAmount" placeholder="ගෙවන මුදල (Rs)" class="p-2 border rounded w-full font-bold text-lg">
+                    <button onclick="makePayment()" class="bg-green-600 text-white px-8 py-2 rounded hover:bg-green-800 transition font-bold">ගෙවන්න</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="collection-logic.js"></script>
+</body>
+</html>
